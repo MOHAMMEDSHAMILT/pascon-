@@ -1,0 +1,426 @@
+================================================================================
+                    PASCON WEBSITE - SETUP GUIDE
+================================================================================
+
+🏗️  PASCON - Construction, Architecture & Interior Design Website
+    Full-Featured Frontend + Backend with Email & WhatsApp Integration
+
+================================================================================
+📋 TABLE OF CONTENTS
+================================================================================
+1. Prerequisites
+2. Email Setup (Gmail)
+3. WhatsApp Business Setup
+4. Installation Steps
+5. Configuration
+6. Running the Application
+7. Testing the Application
+8. Troubleshooting
+9. Features Overview
+10. Customization Guide
+
+================================================================================
+1. PREREQUISITES
+================================================================================
+Before you begin, ensure you have:
+✅ Node.js (v14 or higher) - Download from https://nodejs.org
+✅ Gmail account for sending emails
+✅ WhatsApp Business account (optional but recommended)
+✅ Text editor (VS Code, Sublime, etc.)
+✅ Modern web browser (Chrome, Firefox, Edge)
+
+================================================================================
+2. EMAIL SETUP (GMAIL)
+================================================================================
+
+Step 1: Enable 2-Factor Authentication
+--------------------------------------
+1. Go to your Google Account: https://myaccount.google.com
+2. Navigate to Security
+3. Enable "2-Step Verification"
+
+Step 2: Generate App Password
+------------------------------
+1. Go to https://myaccount.google.com/apppasswords
+2. Select "Mail" as the app
+3. Select "Windows Computer" or "Other" as device
+4. Click "Generate"
+5. Copy the 16-character password (remove spaces)
+6. This is your EMAIL_PASS for the .env file
+
+Step 3: Update .env File
+------------------------
+Edit the .env file and replace:
+   EMAIL_USER=yourgmail@gmail.com     → your actual Gmail address
+   EMAIL_PASS=your_app_password       → the 16-character app password
+
+Example:
+   EMAIL_USER=pascon.info@gmail.com
+   EMAIL_PASS=abcd efgh ijkl mnop     (remove spaces: abcdefghijklmnop)
+
+================================================================================
+3. WHATSAPP BUSINESS SETUP
+================================================================================
+
+Method 1: WhatsApp Business App (Recommended)
+----------------------------------------------
+1. Download WhatsApp Business from App Store/Play Store
+2. Register with your business phone number
+3. Complete your business profile
+4. Get your phone number (country code + number)
+
+Example Numbers:
+   USA: +1 234 567 8900    → Use: 12345678900
+   India: +91 98765 43210  → Use: 919876543210
+   UK: +44 20 1234 5678    → Use: 442012345678
+
+Method 2: WhatsApp Business API (Advanced)
+------------------------------------------
+For high-volume businesses, use WhatsApp Business API
+Visit: https://business.whatsapp.com
+
+Step 3: Update Configuration
+-----------------------------
+1. Edit pascon.js file
+2. Find line: const phoneNumber = '1234567890';
+3. Replace with your WhatsApp number (no + or spaces)
+
+Also update .env file:
+   WHATSAPP_NUMBER=your_whatsapp_number
+
+================================================================================
+4. INSTALLATION STEPS
+================================================================================
+
+Step 1: Install Dependencies
+-----------------------------
+Open terminal/command prompt in the project folder and run:
+
+   npm install
+
+This will install:
+   - express (web server)
+   - cors (cross-origin requests)
+   - nodemailer (email sending)
+   - dotenv (environment variables)
+
+Step 2: Verify Installation
+----------------------------
+Check if node_modules folder was created
+If you see any errors, run:
+
+   npm install --force
+
+================================================================================
+5. CONFIGURATION
+================================================================================
+
+Edit .env File
+--------------
+Update these values in .env:
+
+PORT=5000                               # Server port (keep as 5000)
+EMAIL_USER=your-email@gmail.com        # Your Gmail address
+EMAIL_PASS=your-16-char-app-password   # Gmail app password
+WHATSAPP_NUMBER=1234567890             # Your WhatsApp number
+NODE_ENV=development                    # Environment mode
+
+Edit Contact Information in HTML
+---------------------------------
+Open pascon.html and update:
+   - Line ~166: Update address
+   - Line ~171: Update phone number
+   - Line ~176: Update email address
+   - Line ~181: Update working hours
+
+Edit WhatsApp in JavaScript
+----------------------------
+Open pascon.js:
+   - Line 23: Update phoneNumber variable
+
+================================================================================
+6. RUNNING THE APPLICATION
+================================================================================
+
+Start the Server
+----------------
+In terminal, run:
+
+   npm start
+
+   OR
+
+   node server.js
+
+You should see:
+   🚀 PASCON Server is running!
+   📍 Server: http://localhost:5000
+   📧 Email: your-email@gmail.com
+   ⏰ Started at: [timestamp]
+
+Access the Website
+------------------
+Open your browser and visit:
+   http://localhost:5000
+
+The website should load with all sections visible.
+
+================================================================================
+7. TESTING THE APPLICATION
+================================================================================
+
+Test 1: Website Loading
+------------------------
+✅ Homepage loads correctly
+✅ All sections are visible (Home, Services, About, Projects, Contact)
+✅ Navigation menu works
+✅ Responsive design on mobile
+
+Test 2: Contact Form
+---------------------
+1. Scroll to Contact section
+2. Fill out the form:
+   - Name: Test User
+   - Email: your-test-email@gmail.com
+   - Phone: 1234567890
+   - Service: Select any option
+   - Message: Test message
+3. Click "Send Message"
+4. Wait for success message
+5. Check your email for auto-reply
+6. Check PASCON email for enquiry notification
+
+Test 3: WhatsApp Integration
+-----------------------------
+1. Click "Chat on WhatsApp" button
+2. Should open WhatsApp Web/App
+3. Pre-filled message should appear
+4. Send message to test
+
+Test 4: API Health Check
+-------------------------
+Visit: http://localhost:5000/api/health
+Should see: {"status":"ok","message":"PASCON API is running",...}
+
+================================================================================
+8. TROUBLESHOOTING
+================================================================================
+
+Problem: npm install fails
+--------------------------
+Solution:
+   - Delete node_modules folder
+   - Delete package-lock.json
+   - Run: npm cache clean --force
+   - Run: npm install
+
+Problem: Email not sending
+--------------------------
+Solutions:
+   ✅ Verify Gmail credentials in .env
+   ✅ Check app password (not regular password)
+   ✅ Enable 2FA on Gmail account
+   ✅ Check for error messages in terminal
+   ✅ Try with different Gmail account
+
+Problem: Port already in use
+-----------------------------
+Solution:
+   - Change PORT in .env to 3000 or 8000
+   - Update fetch URL in pascon.js accordingly
+   OR
+   - Find and kill process using port 5000
+
+Problem: WhatsApp not opening
+------------------------------
+Solutions:
+   ✅ Verify phone number format (no + or spaces)
+   ✅ Check browser popup blocker
+   ✅ Try different browser
+   ✅ Ensure WhatsApp is installed/accessible
+
+Problem: CORS errors
+--------------------
+Solution:
+   - Ensure server is running
+   - Check if fetch URL matches server URL
+   - Clear browser cache
+
+Problem: CSS not loading
+------------------------
+Solution:
+   - Verify file name is "pascon.css" (not "style.css")
+   - Check browser console for errors
+   - Hard refresh browser (Ctrl+F5)
+
+================================================================================
+9. FEATURES OVERVIEW
+================================================================================
+
+Frontend Features
+-----------------
+✅ Responsive design (mobile, tablet, desktop)
+✅ Fixed navigation with smooth scrolling
+✅ Animated hero section
+✅ Services showcase with icons
+✅ About section with statistics
+✅ Project portfolio display
+✅ Contact form with validation
+✅ WhatsApp integration button
+✅ Social media links
+✅ Newsletter subscription
+✅ Professional footer
+✅ Loading states for forms
+✅ Success/Error messages
+
+Backend Features
+----------------
+✅ Express.js server
+✅ RESTful API endpoints
+✅ Email sending with Nodemailer
+✅ Professional HTML email templates
+✅ Auto-reply to customers
+✅ Form validation
+✅ Error handling
+✅ CORS support
+✅ Static file serving
+✅ Health check endpoint
+✅ Environment variables
+
+Email Features
+--------------
+✅ Beautifully designed HTML emails
+✅ Company notification email
+✅ Customer auto-reply email
+✅ Responsive email templates
+✅ Professional branding
+✅ All form data included
+
+WhatsApp Features
+-----------------
+✅ Direct WhatsApp chat button
+✅ Pre-filled message
+✅ Opens in new tab/app
+✅ Mobile-friendly
+✅ Optional contact logging
+
+================================================================================
+10. CUSTOMIZATION GUIDE
+================================================================================
+
+Change Company Name
+-------------------
+Replace "PASCON" in:
+   - pascon.html (multiple locations)
+   - Email templates in contact.controller.js
+   - Footer text
+
+Change Colors
+-------------
+Edit pascon.css:
+   Primary color: #16a34a (green)
+   Dark color: #1f2937 (dark gray)
+   Search and replace with your brand colors
+
+Add Your Logo
+-------------
+1. Add logo image to project folder
+2. Edit pascon.html, replace line ~28:
+   <div class="logo">PASCON</div>
+   with:
+   <img src="your-logo.png" alt="PASCON" class="logo">
+
+Add Project Images
+------------------
+1. Create "images" folder
+2. Add project images
+3. Edit pascon.html project cards
+4. Replace icon placeholders with:
+   <img src="images/project1.jpg" alt="Project">
+
+Change Service Offerings
+-------------------------
+Edit pascon.html lines ~55-90 (services section)
+Add/remove service cards as needed
+
+Add Social Media Links
+----------------------
+Edit pascon.html footer section (lines ~250+)
+Update href="#" with actual social media URLs
+
+Database Integration (Advanced)
+--------------------------------
+For storing contacts in database:
+1. Install MongoDB/MySQL
+2. Create database schema
+3. Update contact.controller.js
+4. Save form submissions to database
+
+Google Analytics Integration
+-----------------------------
+Add before </head> in pascon.html:
+   <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR-ID"></script>
+
+Production Deployment
+---------------------
+1. Update .env: NODE_ENV=production
+2. Use environment variables on hosting platform
+3. Deploy to Heroku, Vercel, AWS, or DigitalOcean
+4. Update fetch URLs to production domain
+5. Configure DNS and SSL certificate
+
+================================================================================
+📧 SUPPORT & CONTACT
+================================================================================
+
+For questions or issues:
+- Check documentation above
+- Review error messages in terminal
+- Test each component individually
+- Verify all configurations
+
+Common Resources:
+- Node.js docs: https://nodejs.org/docs
+- Express.js docs: https://expressjs.com
+- Nodemailer docs: https://nodemailer.com
+- WhatsApp Business: https://business.whatsapp.com
+
+================================================================================
+✅ CHECKLIST BEFORE GOING LIVE
+================================================================================
+
+Configuration:
+□ Updated .env with real credentials
+□ Tested email sending
+□ Verified WhatsApp number
+□ Updated contact information
+□ Changed placeholder text
+□ Added company logo
+□ Updated social media links
+
+Testing:
+□ Contact form works
+□ Email sending works
+□ Auto-reply received
+□ WhatsApp opens correctly
+□ Mobile responsive
+□ All sections load
+□ No console errors
+
+Security:
+□ .env file is secure
+□ No credentials in code
+□ CORS configured properly
+□ Input validation active
+□ Error messages don't expose sensitive data
+
+================================================================================
+🎉 YOU'RE ALL SET!
+================================================================================
+
+Your PASCON website is ready to use! Start the server and begin receiving
+enquiries from potential clients.
+
+Good luck with your construction, architecture, and interior design business!
+
+================================================================================
